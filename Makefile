@@ -7,7 +7,10 @@ endif
 OS_NAME:=$(shell uname -s)
 LDFLAGS=
 ifeq (Linux,$(OS_NAME))
-	LDFLAGS:=$(LDFLAGS) -extldflags=-static
+	ifeq (1,${DYNAMIC})
+	else
+		LDFLAGS:=$(LDFLAGS) -extldflags=-static
+	endif
 endif
 ifeq (1,${RELEASE})
 	LDFLAGS:=$(LDFLAGS) -s -w
@@ -26,8 +29,10 @@ build:
 test-go:
 	$(BUILD_ENV) go test ./...
 
-test: test-go
+test-vp:
 	./test.sh
+
+test: test-go test-vp
 
 clean:
 	go clean ./...
@@ -37,4 +42,4 @@ upgrade:
 	go get -u
 	go mod tidy
 
-.PHONY: check build test-go test clean upgrade
+.PHONY: check build test-go test-vp test clean upgrade
