@@ -150,7 +150,7 @@ jobs:
       with:
         files: ${{ needs.linux.outputs.changed-files }}
         discard-shelf: false
-    - run: make RELEASE=1
+    - run: make check build test-go RELEASE=1
     - uses: prantlf/shelve-output-action@v4
       if: ${{ needs.linux.outputs.changed == 'true' }}
       with:

@@ -23,8 +23,10 @@ check:
 build:
 	$(BUILD_ENV) go build $(GOFLAGS) -ldflags "$(LDFLAGS)" -o vp$(EXE) .
 
-test:
+test-go:
 	$(BUILD_ENV) go test ./...
+
+test: test-go
 	./test.sh
 
 clean:
@@ -35,4 +37,4 @@ upgrade:
 	go get -u
 	go mod tidy
 
-.PHONY: check build test clean upgrade
+.PHONY: check build test-go test clean upgrade
