@@ -75,7 +75,7 @@ jobs:
         discard-shelf: false
     - run: |
         docker run --rm --platform linux/riscv64 -v "$PWD:/src" -w /src golang:1.25-trixie \
-          sh -c "apt-get update && apt-get install -y libpcre2-dev && git config --global --add safe.directory /src && make RELEASE=1"
+          sh -c "apt-get update && apt-get install -y libpcre2-dev && git config --global --add safe.directory /src && make RELEASE=1 DYNAMIC=1"
     - uses: prantlf/shelve-output-action@v4
       if: ${{ needs.linux.outputs.changed == 'true' }}
       with:
