@@ -8,7 +8,7 @@ import (
 	cli "github.com/prantlf/go-cli"
 )
 
-const version = "1.0.0"
+const version = "1.0.1"
 
 const usage = `Helps with development, installation and maintenance of VPM, NPM and Cargo packages.
 
