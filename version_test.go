@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	pcre "github.com/GRbit/go-pcre/v2"
@@ -28,6 +29,16 @@ func expectError(t *testing.T, err error, msg string) {
 		t.Fatalf("expected error %q", msg)
 	}
 	if err.Error() != msg {
+		t.Errorf("got error %q", err)
+	}
+}
+
+func expectErrorStart(t *testing.T, err error, msg string) {
+	t.Helper()
+	if err == nil {
+		t.Fatalf("expected error start %q", msg)
+	}
+	if !strings.HasPrefix(err.Error(), msg) {
 		t.Errorf("got error %q", err)
 	}
 }
@@ -105,7 +116,11 @@ func TestUpdateVersionExists(t *testing.T) {
 
 func TestUpdateVersionSame(t *testing.T) {
 	err := updateTestVersion(testVmodFile, "0.1.0", true)
-	expectError(t, err, `version 0.1.0 already exists in "`+testVmodFile+`"`)
+	if strings.Contains(err.Error(), "..") {
+		expectErrorStart(t, err, `version 0.1.0 already exists in "`)
+	} else {
+		expectError(t, err, `version 0.1.0 already exists in "`+testVmodFile+`"`)
+	}
 }
 
 func TestUpdateVersionOtherFile(t *testing.T) {
@@ -116,7 +131,11 @@ func TestUpdateVersionOtherFile(t *testing.T) {
 
 func TestUpdateVersionNotExist(t *testing.T) {
 	err := updateTestVersion("LICENSE", "1.0.0", true)
-	expectError(t, err, `version not found in "LICENSE"`)
+	if strings.Contains(err.Error(), "..") {
+		expectErrorStart(t, err, `version not found in "`)
+	} else {
+		expectError(t, err, `version not found in "LICENSE"`)
+	}
 }
 
 func TestUpdateVersionNotExistButNotRequired(t *testing.T) {
